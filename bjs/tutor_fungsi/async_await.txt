@@ -1,0 +1,25 @@
+
+async function fungsi1(param,param){
+  console.log('tunggu1);
+  // buat fungsi nunggu dengan await
+  await new Promise((r) => setTimeout(r,5000)); //set waktu tunggu 1000=1 detik
+  console.log('tunggu2');
+}
+
+// await di panggil wajib harus dalam fungsi async juga
+// fungsi2 bener
+async function fungsi2(param,param){
+   // tunggu proses fungsi1 selesai
+   await fungsi1();
+   // baru code selanjutnya jalan
+   console.log('jalan');
+}
+
+// fungsi3 salah
+function fungsi3(){
+   await fungsi1(); //error atau gak bakal nunggu fungsi1 selesai dulu
+   // code selanjutnya ga nunggu
+}
+//panggil fungsi2 dimana saja
+fungsi2();
+// baru code selanjutnya berjalan

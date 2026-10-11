@@ -1,0 +1,20 @@
+
+function fungsi1(param,param){
+  // buat fungsi nunggu dengan fungsi biasa
+  return new Promise((resolve) => {
+     let a = 'testing';
+     resolve(a); // ini fungsi mengeluarkan nilai/return
+     resolve(); // ini fungsi cuma buat bilang code selesai semua dijalankan
+  });
+}
+
+function fungsi2(param,param){
+   // panggil fungsi1 dan nunggu semua proses selesai di dalam then
+   await fungsi1.then((b) => { //parameter b ialah hasil return dari fungsi1
+      console.log(b)
+   });
+}
+
+//panggil fungsi2 dimana saja
+fungsi2();
+// baru code selanjutnya berjalan
