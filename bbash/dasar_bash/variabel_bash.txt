@@ -63,3 +63,12 @@
 
 	# panggil
 	$RANDOM
+
+9. VARIABEL LOCAL (variabel hanya khusus di dalam fungsi)
+
+	# create
+	variabelMethod(){
+		local variabel=nilaitipedata
+		# panggil
+		$variabel
+	}
